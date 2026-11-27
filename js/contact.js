@@ -1,19 +1,132 @@
-/* contact.js — fills contact details (top bar, contact section, footer, WhatsApp button, map) */
+/* contact.js
+Fills contact details:
+Top bar phone
+Contact section
+Phone link
+WhatsApp links
+Email link
+Footer
+Google Map
+*/
 (function (S) {
-  S.renderContact = function (c) {
-    const $ = S.$, wa = S.digits(c.whatsapp), tel = String(c.phone).replace(/[^\d+]/g, '');
-    $('#tb-phone').textContent = '📞 ' + c.phone;
-    $('#c-address').textContent = c.address;
-    $('#c-hours').textContent = c.hours;
-    const cp = $('#c-phone'); cp.textContent = c.phone; cp.href = 'tel:' + tel;
-    const cw = $('#c-wa'); cw.textContent = 'Chat with us'; cw.href = 'https://wa.me/' + wa;
-    const ce = $('#c-email'); ce.textContent = c.email; ce.href = 'mailto:' + c.email;
-    $('#floatWa').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hello ' + S.SITE_NAME + ", I'd like to know more about your plants.");
-    $('#f-phone').textContent = '📞 ' + c.phone;
-    $('#f-email').textContent = '✉️ ' + c.email;
-    $('#f-address').textContent = '📍 ' + c.address;
-    $('#year').textContent = new Date().getFullYear();
-    const src = S.mapSrc(c.mapEmbed);
-    if (src) $('#map').innerHTML = '<iframe src="' + S.esc(src) + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>';
-  };
+S.renderContact = function (c) {
+const $ = S.$;
+// Clean WhatsApp number:
+// Example: 918261983904
+const wa = S.digits(c.whatsapp);
+// Clean phone number for tel: link
+// Example: +918261983904
+const tel = String(c.phone).replace(/[^\d+]/g, '');
+/* =========================
+TOP BAR
+========================= */
+const topPhone = $('#tb-phone');
+if (topPhone) {
+topPhone.textContent = '📞 ' + c.phone;
+}
+/* =========================
+CONTACT SECTION
+========================= */
+const address = $('#c-address');
+if (address) {
+address.textContent = c.address;
+}
+const hours = $('#c-hours');
+if (hours) {
+hours.textContent = c.hours;
+}
+/* =========================
+PHONE
+========================= */
+const phone = $('#c-phone');
+if (phone) {
+phone.textContent = c.phone;
+phone.href = 'tel:' + tel;
+}
+/* =========================
+WHATSAPP
+========================= */
+const whatsapp = $('#c-wa');
+if (whatsapp) {
+whatsapp.textContent = 'Chat with us';
+whatsapp.href =
+'https://wa.me/' + wa;
+whatsapp.target = '_blank';
+whatsapp.rel = 'noopener noreferrer';
+}
+/* =========================
+EMAIL
+========================= */
+const email = $('#c-email');
+if (email) {
+email.textContent = c.email;
+email.href = 'mailto:' + c.email;
+}
+/* =========================
+FLOATING WHATSAPP BUTTON
+========================= */
+const floatWa = $('#floatWa');
+if (floatWa) {
+const message =
+'Hello ' +
+S.SITE_NAME +
+", I'd like to know more about your plants.";
+floatWa.href =
+'https://wa.me/' +
+wa +
+'?text=' +
+encodeURIComponent(message);
+floatWa.target = '_blank';
+floatWa.rel = 'noopener noreferrer';
+}
+/* =========================
+FOOTER
+========================= */
+const footerPhone = $('#f-phone');
+if (footerPhone) {
+footerPhone.textContent =
+'📞 ' + c.phone;
+}
+const footerEmail = $('#f-email');
+if (footerEmail) {
+footerEmail.textContent =
+'✉️ ' + c.email;
+}
+const footerAddress = $('#f-address');
+if (footerAddress) {
+footerAddress.textContent =
+'📍 ' + c.address;
+}
+/* =========================
+COPYRIGHT YEAR
+========================= */
+const year = $('#year');
+if (year) {
+year.textContent =
+new Date().getFullYear();
+}
+/* =========================
+GOOGLE MAP
+========================= */
+const mapContainer = $('#map');
+if (mapContainer && c.mapEmbed) {
+// Remove anything already inside the map container
+mapContainer.innerHTML = '';
+// Create a REAL iframe instead of inserting escaped HTML
+const iframe = document.createElement('iframe');
+iframe.src = c.mapEmbed;
+iframe.width = '100%';
+iframe.height = '400';
+iframe.style.width = '100%';
+iframe.style.height = '400px';
+iframe.style.border = '0';
+iframe.loading = 'lazy';
+iframe.allowFullscreen = true;
+iframe.referrerPolicy =
+'no-referrer-when-downgrade';
+iframe.title =
+'Shri Vinayak Nursery Location';
+mapContainer.appendChild(iframe);
+}
+};
 })(window.SVN = window.SVN || {});
