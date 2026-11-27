@@ -14,6 +14,6 @@
     $('#f-address').textContent = '📍 ' + c.address;
     $('#year').textContent = new Date().getFullYear();
     const src = S.mapSrc(c.mapEmbed);
-    if (src) $('#map').innerHTML = '<iframe src="' + S.esc(src) + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>';
+    if (src) $('#map').innerHTML = '<iframe src="' + S.esc(src) + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Map">https://maps.app.goo.gl/nNQBb4z6QwKTqndw7?g_st=iw</iframe>';
   };
 })(window.SVN = window.SVN || {});
